@@ -1,0 +1,24 @@
+{
+  "kpis": {
+    "totalCustomers": 124500,
+    "activeComplaints": 342,
+    "avgRiskScore": 18,
+    "aiFraudAlerts": 24
+  },
+  "trendData": {
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug (AI Pred)"],
+    "actual": [120, 190, 150, 220, 180, 250, 210, null],
+    "prediction": [null, null, null, null, null, null, 210, 310]
+  },
+  "sentimentData": {
+    "labels": ["Positive", "Neutral", "Angry/High Risk"],
+    "data": [45, 30, 25]
+  },
+  "churnRisk": 12,
+  "tickets": [
+    { "id": "#4928", "name": "Rajesh Kumar", "avatar": "https://ui-avatars.com/api/?name=Rajesh+Kumar&background=0D8ABC&color=fff", "issue": "Unrecognized transaction alert on credit card", "sentiment": "neg", "sentimentText": "Angry", "date": "Just now" },
+    { "id": "#4927", "name": "Priya Sharma", "avatar": "https://ui-avatars.com/api/?name=Priya+Sharma&background=10b981&color=fff", "issue": "Loan application status inquiry", "sentiment": "neu", "sentimentText": "Neutral", "date": "15 mins ago" },
+    { "id": "#4926", "name": "Amit Patel", "avatar": "https://ui-avatars.com/api/?name=Amit+Patel&background=f59e0b&color=fff", "issue": "Excellent support from the wealth management team", "sentiment": "pos", "sentimentText": "Positive", "date": "1 hour ago" },
+    { "id": "#4925", "name": "Sneha Gupta", "avatar": "https://ui-avatars.com/api/?name=Sneha+Gupta&background=8b5cf6&color=fff", "issue": "Mobile app crashing during fund transfer", "sentiment": "neg", "sentimentText": "Angry", "date": "2 hours ago" }
+  ]
+}

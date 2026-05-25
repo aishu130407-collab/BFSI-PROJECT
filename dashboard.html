@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Intelligence Platform</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>CIP Platform</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#" data-view="dashboard"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+                    <li><a href="#" data-view="customers"><i class="fa-solid fa-users-viewfinder"></i> Customer Insights</a></li>
+                    <li><a href="#" data-view="complaints"><i class="fa-solid fa-comment-dots"></i> Complaints</a></li>
+                    <li><a href="#" data-view="analytics"><i class="fa-solid fa-chart-network"></i> AI Analytics</a></li>
+                    <li><a href="#" data-view="fraud"><i class="fa-solid fa-shield-halved"></i> Fraud Monitoring</a></li>
+                    <li><a href="#" data-view="reports"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+                    <li><a href="#" data-view="notifications"><i class="fa-solid fa-bell"></i> Notifications <span class="badge" style="display: none;">0</span></a></li>
+                    <li><a href="#" data-view="team"><i class="fa-solid fa-people-group"></i> Team Performance</a></li>
+                </ul>
+                <ul class="sidebar-bottom">
+                    <li><a href="#" data-view="settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                    <li><a href="#" id="logout-sidebar-btn" data-view="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Dashboard Overview</h1>
+                    <p>AI-Driven Customer Intelligence for Modern Financial Institutions</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search customers, complaints...">
+                    </div>
+                    <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle Theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <button class="icon-btn notifications-btn">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="pulse"></span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff" alt="Profile">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- View 1: Dashboard Overview -->
+                <div id="view-dashboard" class="dashboard-view">
+                    <!-- KPI Widgets Grid -->
+                    <section class="kpi-grid">
+                        <div class="kpi-card glass">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Total Customers</span>
+                                <div class="kpi-icon primary-icon"><i class="fa-solid fa-users"></i></div>
+                            </div>
+                            <div class="kpi-body">
+                                <h2 class="counter" id="kpi-customers">...</h2>
+                                <div class="kpi-trend positive">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                    <span>+12.5%</span> <span class="trend-text">this month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kpi-card glass">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Active Complaints</span>
+                                <div class="kpi-icon warning-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                            </div>
+                            <div class="kpi-body">
+                                <h2 class="counter" id="kpi-complaints">...</h2>
+                                <div class="kpi-trend negative">
+                                    <i class="fa-solid fa-arrow-trend-down"></i>
+                                    <span>-4.2%</span> <span class="trend-text">this week</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kpi-card glass">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Avg. Risk Score</span>
+                                <div class="kpi-icon critical-icon"><i class="fa-solid fa-bolt"></i></div>
+                            </div>
+                            <div class="kpi-body">
+                                <h2 class="counter" id="kpi-risk">...</h2><span class="unit">%</span>
+                                <div class="kpi-trend positive">
+                                    <i class="fa-solid fa-arrow-trend-down"></i>
+                                    <span>-2.1%</span> <span class="trend-text">this month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kpi-card glass">
+                            <div class="kpi-header">
+                                <span class="kpi-title">AI Fraud Alerts</span>
+                                <div class="kpi-icon secondary-icon"><i class="fa-solid fa-user-secret"></i></div>
+                            </div>
+                            <div class="kpi-body">
+                                <h2 class="counter" id="kpi-alerts">...</h2>
+                                <div class="kpi-trend negative">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                    <span>+3 new</span> <span class="trend-text">today</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Charts Section -->
+                    <section class="charts-section">
+                        <div class="chart-container glass">
+                            <div class="chart-header">
+                                <h3>Complaint Trends & Escalation Predictor</h3>
+                                <div class="chart-actions">
+                                    <select><option>This Week</option><option>This Month</option><option>This Year</option></select>
+                                </div>
+                            </div>
+                            <div class="chart-body" style="display: flex; flex-direction: column;">
+                                <div class="chart-wrapper" style="position: relative; height: 280px; width: 100%;">
+                                    <canvas id="trendChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container glass">
+                            <div class="chart-header">
+                                <h3>Customer Sentiment Engine</h3>
+                                <button class="icon-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                            <div class="chart-body" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between;">
+                                <div class="chart-wrapper" style="position: relative; height: 220px; width: 100%;">
+                                    <canvas id="sentimentChart"></canvas>
+                                </div>
+                                <div class="sentiment-legend" style="margin-top: 20px;">
+                                    <div class="legend-item"><span class="dot pos"></span> Positive 😊</div>
+                                    <div class="legend-item"><span class="dot neu"></span> Neutral 😐</div>
+                                    <div class="legend-item"><span class="dot neg"></span> Angry 😡</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Bottom Section: Live Alerts & AI Recommendations -->
+                    <section class="bottom-section">
+                        <div class="alerts-container glass">
+                            <div class="section-header">
+                                <h3>Real-Time Notification Center</h3>
+                                <span class="live-indicator"><i class="fa-solid fa-circle"></i> Live</span>
+                            </div>
+                            <div class="alerts-list">
+                                <!-- Populated dynamically by WebSockets -->
+                                <div class="alert-item critical">
+                                    <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                    <div class="alert-content">
+                                        <h4>High-risk complaint detected</h4>
+                                        <p>Fraud possibility flagged from Chennai branch transactions.</p>
+                                        <span class="alert-time">Just now</span>
+                                    </div>
+                                    <button class="action-btn">Review</button>
+                                </div>
+                                <div class="alert-item warning">
+                                    <div class="alert-icon"><i class="fa-solid fa-clock"></i></div>
+                                    <div class="alert-content">
+                                        <h4>SLA Breach Warning</h4>
+                                        <p>Ticket #4928 approaching 48h limit without resolution.</p>
+                                        <span class="alert-time">12 mins ago</span>
+                                    </div>
+                                    <button class="action-btn">Escalate</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="intelligence-container glass">
+                             <div class="section-header">
+                                <h3>Customer Score & Churn Risk</h3>
+                            </div>
+                            <div class="intelligence-content">
+                                 <div class="churn-meter" style="position: relative; display: flex; flex-direction: column; align-items: center;">
+                                     <div style="position: relative; height: 180px; width: 100%;">
+                                         <canvas id="churnChart"></canvas>
+                                     </div>
+                                     <div class="meter-text" style="position: absolute; top: 60%;">
+                                         <h4>...%</h4>
+                                         <p>Overall Risk</p>
+                                     </div>
+                                 </div>
+                                 <div class="ai-recommendations">
+                                     <h4>Smart Recommendations</h4>
+                                     <ul>
+                                         <li><i class="fa-solid fa-check-circle"></i> Prioritize handling of angry sentiments from premium users.</li>
+                                         <li><i class="fa-solid fa-check-circle"></i> Assign 3 more agents to the fraud verification department.</li>
+                                         <li><i class="fa-solid fa-check-circle"></i> Review recent transaction declines in Southern region.</li>
+                                     </ul>
+                                 </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Feedback & Tickets Table -->
+                    <section class="table-section glass">
+                        <div class="section-header">
+                            <h3>Recent Customer Feedback & Tickets</h3>
+                            <button class="action-btn">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="tickets-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket ID</th>
+                                        <th>Customer</th>
+                                        <th>Issue/Feedback</th>
+                                        <th>Sentiment</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ticketsTableBody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- View 2: Customer Insights -->
+                <div id="view-customers" class="dashboard-view" style="display: none;">
+                    <section class="table-section glass">
+                        <div class="section-header">
+                            <h3>Customer Database Registry</h3>
+                            <button class="action-btn" id="refreshCustomers">Refresh Data</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="tickets-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Account Type</th>
+                                        <th>Risk Score</th>
+                                        <th>Sentiment</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customersTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- View 3: Complaints Management -->
+                <div id="view-complaints" class="dashboard-view" style="display: none;">
+                    <div class="form-layout">
+                        <section class="form-card glass">
+                            <h3>File New Customer Complaint</h3>
+                            <p class="text-muted" style="margin-bottom: 24px;">Submit a complaint. The AI engine will automatically perform real-time sentiment analysis, check for transaction fraud patterns, update risk scores, and broadcast live alerts.</p>
+                            
+                            <form id="complaint-form">
+                                <div class="form-group">
+                                    <label for="complaint-customer">Select Customer</label>
+                                    <select id="complaint-customer" required>
+                                        <!-- Populated from customer DB -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="complaint-category">Complaint Category</label>
+                                    <select id="complaint-category" required>
+                                        <option value="Credit Card">Credit Card Operations</option>
+                                        <option value="Loan Operations">Loan Operations</option>
+                                        <option value="Online Banking">Online Banking Security</option>
+                                        <option value="Account Settlement">Account Settlement & Fees</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="complaint-priority">SLA Priority</label>
+                                    <select id="complaint-priority" required>
+                                        <option value="Low">Low (SLA: 72h)</option>
+                                        <option value="Medium" selected>Medium (SLA: 48h)</option>
+                                        <option value="High">High (SLA: 24h)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="complaint-desc">Complaint Description (AI Analyzed)</label>
+                                    <textarea id="complaint-desc" placeholder="Describe the customer issue. Try typing keywords like 'unauthorized' or 'scam' to trigger the AI fraud flag, or express angry sentiment..." required></textarea>
+                                </div>
+                                <button type="submit" class="submit-btn">File Complaint & Analyze</button>
+                            </form>
+                        </section>
+                        
+                        <section class="form-card glass" id="complaint-result-card" style="display: none;">
+                            <h3>AI Analysis Result</h3>
+                            <div class="alerts-list" style="margin-top: 24px;">
+                                <div class="alert-item info" id="complaint-result-item" style="border-left-width: 6px;">
+                                    <div class="alert-content">
+                                        <h4 id="res-complaint-id">CMP-XXXX</h4>
+                                        <p style="margin-top: 10px;"><strong>Sentiment Analyzed:</strong> <span id="res-sentiment" style="font-weight: 600;">Neutral</span></p>
+                                        <p style="margin-top: 5px;"><strong>Potential Fraud Flagged:</strong> <span id="res-fraud" style="font-weight: 600;">No</span></p>
+                                        <p style="margin-top: 5px;"><strong>Status:</strong> Open</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- View 4: Notifications Center -->
+                <div id="view-notifications" class="dashboard-view" style="display: none;">
+                    <section class="alerts-container glass" style="width: 100%;">
+                        <div class="section-header">
+                            <h3>Platform Notifications Log</h3>
+                            <span class="live-indicator"><i class="fa-solid fa-circle"></i> WebSocket Connected</span>
+                        </div>
+                        <div class="alerts-list" id="notificationsLogList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- View: AI Analytics -->
+                <div id="view-analytics" class="dashboard-view" style="display: none;">
+                    <div class="form-layout">
+                        <section class="form-card glass">
+                            <h3>Predictive Customer Churn Calculator</h3>
+                            <p class="text-muted" style="margin-bottom: 24px;">Enter customer engagement parameters. The Random Forest classification model will predict churn likelihood and recommend proactive retention strategies.</p>
+                            
+                            <form id="churn-calculator-form">
+                                <div class="form-group">
+                                    <label for="churn-complaints">Complaint Frequency (Last 30 Days)</label>
+                                    <input type="number" id="churn-complaints" min="0" max="20" value="2" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="churn-age">Account Relationship Age (Months)</label>
+                                    <input type="number" id="churn-age" min="1" max="180" value="18" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="churn-sentiment">Negative Sentiment Probability (0% - 100%)</label>
+                                    <input type="number" id="churn-sentiment" min="0" max="100" value="65" required>
+                                </div>
+                                <button type="submit" class="submit-btn">Predict Churn Risk</button>
+                            </form>
+                        </section>
+                        
+                        <section class="form-card glass" id="churn-prediction-result" style="display: none;">
+                            <h3>AI Churn Classification</h3>
+                            <div class="alerts-list" style="margin-top: 24px;">
+                                <div class="alert-item warning" id="churn-result-item" style="border-left-width: 6px; border-left-color: var(--color-warning);">
+                                    <div class="alert-content">
+                                        <h4>Risk Probability: <span id="res-churn-prob">45%</span></h4>
+                                        <p style="margin-top: 10px;"><strong>Status:</strong> <span id="res-churn-status" style="font-weight: 600;">Medium Risk</span></p>
+                                        <p style="margin-top: 5px;"><strong>Action Recommended:</strong> <span id="res-churn-action" style="font-weight: 500;">Assign high priority support and offer fee waiver.</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="table-section glass">
+                        <div class="section-header">
+                            <h3>AI Models Directory & Accuracies</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="tickets-table">
+                                <thead>
+                                    <tr>
+                                        <th>Model Name</th>
+                                        <th>Algorithm</th>
+                                        <th>Primary Objective</th>
+                                        <th>Validation Accuracy</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><b>Sentiment Engine</b></td>
+                                        <td>Natural Language NLP (TextBlob)</td>
+                                        <td>Real-time Customer Sentiment Analysis</td>
+                                        <td><span style="font-weight: 600; color: var(--color-success);">88.5%</span></td>
+                                        <td><span class="status-badge pos"><span class="dot pos"></span> Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Fraud Predictor</b></td>
+                                        <td>Random Forest (Scikit-Learn)</td>
+                                        <td>Transaction Anomaly & Flagging</td>
+                                        <td><span style="font-weight: 600; color: var(--color-success);">95.1%</span></td>
+                                        <td><span class="status-badge pos"><span class="dot pos"></span> Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Churn Predictor</b></td>
+                                        <td>Gradient Boosted Classifier</td>
+                                        <td>Relationship Attrition Forecasting</td>
+                                        <td><span style="font-weight: 600; color: var(--color-success);">92.4%</span></td>
+                                        <td><span class="status-badge pos"><span class="dot pos"></span> Active</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- View: Fraud Monitoring -->
+                <div id="view-fraud" class="dashboard-view" style="display: none;">
+                    <div class="form-layout">
+                        <section class="form-card glass">
+                            <h3>Real-Time Transaction Risk Assessor</h3>
+                            <p class="text-muted" style="margin-bottom: 24px;">Submit transaction metrics to run real-time anomaly detection. High-risk profiles will automatically generate system-wide alerts.</p>
+                            
+                            <form id="fraud-assessor-form">
+                                <div class="form-group">
+                                    <label for="fraud-customer-select">Select Customer</label>
+                                    <select id="fraud-customer-select" required>
+                                        <!-- Populated dynamically -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fraud-amount">Transaction Amount (INR)</label>
+                                    <input type="number" id="fraud-amount" placeholder="e.g. 15000" min="1" value="25000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fraud-location">Transaction Location</label>
+                                    <select id="fraud-location" required>
+                                        <option value="Chennai">Chennai (Home Branch)</option>
+                                        <option value="Mumbai">Mumbai</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Unknown Location">Unknown / Foreign Location</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="submit-btn">Evaluate Transaction Risk</button>
+                            </form>
+                        </section>
+                        
+                        <section class="form-card glass" id="fraud-evaluation-result" style="display: none;">
+                            <h3>AI Threat Analysis</h3>
+                            <div class="alerts-list" style="margin-top: 24px;">
+                                <div class="alert-item critical" id="fraud-result-item" style="border-left-width: 6px; border-left-color: var(--color-critical);">
+                                    <div class="alert-content">
+                                        <h4>Risk Probability: <span id="res-fraud-prob">85%</span></h4>
+                                        <p style="margin-top: 10px;"><strong>Verdict:</strong> <span id="res-fraud-verdict" style="color: var(--color-critical); font-weight: 600;">FRAUD DETECTED</span></p>
+                                        <p style="margin-top: 5px;"><strong>Details:</strong> <span id="res-fraud-details">Anomalous transaction patterns flagged by AI.</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="table-section glass">
+                        <div class="section-header">
+                            <h3>Flagged & Anomalous Transactions</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="tickets-table">
+                                <thead>
+                                    <tr>
+                                        <th>Trans. ID</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Location</th>
+                                        <th>Device</th>
+                                        <th>Threat Level</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fraudTransactionsTableBody">
+                                    <tr>
+                                        <td>#TXN-9021</td>
+                                        <td><b>Vikram Singh</b></td>
+                                        <td>Rs. 1,20,000</td>
+                                        <td>Unknown Location</td>
+                                        <td>Unknown Device</td>
+                                        <td><span class="status-badge neg"><span class="dot neg"></span> Critical (95%)</span></td>
+                                        <td><button class="action-btn" onclick="alert('Account Vikram Singh blocked successfully!')">Block Account</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#TXN-8742</td>
+                                        <td><b>Rajesh Kumar</b></td>
+                                        <td>Rs. 15,400</td>
+                                        <td>Chennai</td>
+                                        <td>Mobile App</td>
+                                        <td><span class="status-badge neg"><span class="dot neg"></span> High (85%)</span></td>
+                                        <td><button class="action-btn" onclick="alert('Card Rajesh Kumar blocked successfully!')">Block Card</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#TXN-8012</td>
+                                        <td><b>Amit Patel</b></td>
+                                        <td>Rs. 25,000</td>
+                                        <td>Delhi</td>
+                                        <td>ATM</td>
+                                        <td><span class="status-badge neu"><span class="dot neu"></span> Medium (45%)</span></td>
+                                        <td><button class="action-btn" onclick="alert('Investigation ticket opened for Amit Patel.')">Investigate</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- View: Reports -->
+                <div id="view-reports" class="dashboard-view" style="display: none;">
+                    <section class="form-card glass" style="width: 100%;">
+                        <h3>System Reports Generator</h3>
+                        <p class="text-muted" style="margin-bottom: 24px;">Select report dimensions to export raw data or download formatted PDFs.</p>
+                        
+                        <div style="display: flex; gap: 24px; margin-bottom: 24px; align-items: flex-end; flex-wrap: wrap;">
+                            <div class="form-group" style="flex: 1; min-width: 250px; margin-bottom: 0;">
+                                <label for="report-type">Report Dimension</label>
+                                <select id="report-type" style="width: 100%;">
+                                    <option value="sentiment">Customer Sentiment Audit Log</option>
+                                    <option value="fraud">Fraud Detection Logs & False Positives</option>
+                                    <option value="sla">SLA Compliance & Resolutions Report</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; gap: 12px; margin-bottom: 0;">
+                                <button class="submit-btn" id="generateReportBtn" style="padding: 10px 20px; font-size: 0.9rem; margin-top: 0;">Generate Preview</button>
+                                <button class="action-btn" id="exportCsvBtn" style="padding: 10px 20px; font-size: 0.9rem;">Export CSV</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive" style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+                            <table class="tickets-table" id="reportPreviewTable">
+                                <thead>
+                                    <!-- Rendered dynamically -->
+                                </thead>
+                                <tbody id="reportPreviewBody">
+                                    <tr>
+                                        <td colspan="5" class="text-muted" style="text-align: center; padding: 32px 0;">Select a dimension and click "Generate Preview" to review dataset.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- View: Team Performance -->
+                <div id="view-team" class="dashboard-view" style="display: none;">
+                    <section class="table-section glass">
+                        <div class="section-header">
+                            <h3>Support Team Efficiency Index</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="tickets-table">
+                                <thead>
+                                    <tr>
+                                        <th>Agent Name</th>
+                                        <th>Role</th>
+                                        <th>Tickets Resolved</th>
+                                        <th>Avg. Resolution Time</th>
+                                        <th>CSAT Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><b>Priya Nair</b></td>
+                                        <td>Senior Support Specialist</td>
+                                        <td>98</td>
+                                        <td>1.8 hours</td>
+                                        <td><span style="font-weight: 600; color: var(--color-success);">4.8 / 5.0</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Rahul Verma</b></td>
+                                        <td>Fraud Prevention Expert</td>
+                                        <td>42</td>
+                                        <td>4.2 hours</td>
+                                        <td><span style="font-weight: 600; color: var(--color-success);">4.5 / 5.0</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Ananya Roy</b></td>
+                                        <td>Customer Care Representative</td>
+                                        <td>74</td>
+                                        <td>2.5 hours</td>
+                                        <td><span style="font-weight: 600; color: var(--color-warning);">4.2 / 5.0</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <div class="bottom-section">
+                        <div class="intelligence-container glass">
+                            <div class="section-header">
+                                <h3>SLA Adherence Rates</h3>
+                            </div>
+                            <div class="ai-recommendations" style="width: 100%;">
+                                <ul>
+                                    <li>
+                                        <div style="width: 100%;">
+                                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                                <span style="font-weight: 600; color: var(--text-primary);">Credit Card Claims (SLA: 24h)</span>
+                                                <span style="color: var(--color-success); font-weight: 600;">94.2%</span>
+                                            </div>
+                                            <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                                                <div style="width: 94.2%; height: 100%; background: var(--color-success);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div style="width: 100%;">
+                                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                                <span style="font-weight: 600; color: var(--text-primary);">Loan Applications (SLA: 48h)</span>
+                                                <span style="color: var(--color-success); font-weight: 600;">88.7%</span>
+                                            </div>
+                                            <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                                                <div style="width: 88.7%; height: 100%; background: var(--color-success);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div style="width: 100%;">
+                                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                                <span style="font-weight: 600; color: var(--text-primary);">Online Security & Fraud (SLA: 12h)</span>
+                                                <span style="color: var(--color-critical); font-weight: 600;">72.5%</span>
+                                            </div>
+                                            <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                                                <div style="width: 72.5%; height: 100%; background: var(--color-critical);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alerts-container glass">
+                            <div class="section-header">
+                                <h3>Team Optimization Recommendations</h3>
+                            </div>
+                            <div class="ai-recommendations" style="width: 100%;">
+                                <ul>
+                                    <li><i class="fa-solid fa-circle-info" style="color: var(--color-accent);"></i> Deploy 1 more security agent to the Chennai region to address increased fraud tickets.</li>
+                                    <li><i class="fa-solid fa-circle-info" style="color: var(--color-accent);"></i> Automate low-priority loan checkups to free up representative capacity.</li>
+                                    <li><i class="fa-solid fa-circle-info" style="color: var(--color-accent);"></i> Transition unresolved cc tickets approaching 24h limits directly to Senior Agents.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View 5: Settings -->
+                <div id="view-settings" class="dashboard-view" style="display: none;">
+                    <section class="form-card glass" style="max-width: 600px;">
+                        <h3>System Configuration & Settings</h3>
+                        <p class="text-muted" style="margin-bottom: 24px;">Configure the Customer Intelligence Platform parameters.</p>
+                        
+                        <div class="form-group">
+                            <label>API Endpoint Host</label>
+                            <input type="text" id="setting-api-host" value="http://localhost:8000" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Authentication Status</label>
+                            <p style="font-weight: 600; color: var(--color-success);" id="setting-auth-status">Authorized (Admin)</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- View 6: Login Overlay (Visible if not authenticated) -->
+    <div id="login-overlay" class="login-overlay" style="display: none;">
+        <div class="login-card glass">
+            <div class="login-header">
+                <i class="fa-solid fa-brain"></i>
+                <h2>CIP Secure Login</h2>
+                <p>Authorize Access to BFSI Intelligence Platform</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" value="admin123" required>
+                </div>
+                <div id="login-error" class="login-error" style="display: none;"></div>
+                <button type="submit" class="submit-btn" style="width: 100%; margin-top: 15px;">Authorize & Enter</button>
+            </form>
+            <p class="login-tip">Backend is pre-seeded with: <b>admin</b> / <b>admin123</b></p>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Script -->
+    <script src="main.js"></script>
+</body>
+</html>
