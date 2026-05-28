@@ -29,11 +29,11 @@ git branch -M main
 :: Configure remote origin
 echo Configuring remote origin...
 git remote remove origin >nul 2>&1
-git remote add origin https://github.com/Aishu130407/aishu130407-collab.git
+git remote add origin https://github.com/aishu130407-collab/BFSI-PROJECT.git
 
 echo.
 echo ========================================================
-echo Pushing to GitHub (https://github.com/Aishu130407/aishu130407-collab)...
+echo Pushing to GitHub (https://github.com/aishu130407-collab/BFSI-PROJECT)...
 echo ========================================================
 git push -u origin main
 
